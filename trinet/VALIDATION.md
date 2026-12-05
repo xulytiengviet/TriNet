@@ -12,7 +12,7 @@ Các phép thử dưới đây chạy trên Linux x86-64, AMD EPYC 9V74, Node 24
 | Base27 và CTC | Đối chiếu đủ 27 bộ ba trit. Xác suất của bộ giải mã CTC khớp phép liệt kê tất cả đường căn chỉnh trong bài thử ngắn, gồm nhãn lặp trước và sau blank. |
 | Cache | 100 lượt trên ba câu có lặp âm tiết, kiểm tra toàn bộ IR bằng nhau. P50 của cả ba câu đạt 0,296 ms khi tắt cache và 0,039 ms khi cache đã nóng, nhanh hơn 7,57 lần trong phép đo này. |
 
-Chạy từ thư mục gốc. Hai ca tích hợp dùng `CVNSS_CONVERTER` và `B27_G2P_DIR`. Khi thiếu các đường dẫn này, bộ kiểm thử công khai ghi rõ ca bị bỏ qua.
+Chạy từ thư mục gốc. Các ca tích hợp dùng `CVNSS_CONVERTER` và/hoặc `B27_G2P_DIR`. Khi thiếu các đường dẫn này, bộ kiểm thử công khai ghi rõ ca bị bỏ qua.
 
 ```sh
 node --test trinet/test/*.test.mjs
@@ -20,6 +20,14 @@ python -m unittest discover -s trinet/test -p "test_*.py"
 node trinet/benchmark.mjs
 node trinet/benchmark.mjs corpus.txt 100
 ```
+
+### Đối chiếu Studio
+
+`studio.test.mjs` đọc 19.440 dòng của `registry-v1.tsv` và 1.303 dòng của `ambiguity.jsonl` ở bản B27-G2P `41c727e`. Ở chiều CVSS sang Quốc ngữ, bảng tra Studio và lõi chạy Audit-Safe 5.0 trùng cách viết mặc định, danh sách ứng viên theo thứ tự và cờ va chạm trên cả 19.440 dòng.
+
+Hai phép đo chiều ngược dùng mỗi dòng một lần, kể cả cách viết lặp lại. Có 153 dòng đổi mã khi đi từ mã gốc qua cách viết mặc định rồi tra ngược bằng bảng Studio. Ở 65 dòng, khi nhập cùng cách viết mặc định, kết quả của bảng tra Studio khác kết quả của lõi chạy Audit-Safe. Ví dụ bảng tra đưa `ýc` về `ic`, còn lõi giữ nguyên `ýc`. Phép thử khôi phục **Quốc ngữ qua token** dùng đúng chế độ đã tạo token và khớp cả 19.440 dòng.
+
+CI kiểm tra hai bảng, các câu mẫu, đồ thị, JSON, chọn cách viết và giao diện ở chiều rộng 320, 390, 820 và 1.440 px. Ca trình duyệt mô phỏng dịch vụ nhận dạng để kiểm tra thao tác bật mic và duyệt bản chép. Các phép đo STT bên dưới dùng backend Python riêng.
 
 ## Nhận dạng tiếng Việt trên FLEURS
 

@@ -1,0 +1,271 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' blob:; style-src 'self'; img-src 'self'; font-src 'self'; connect-src https://raw.githubusercontent.com/xulytiengviet/B27-G2P/41c727e6f26df0cf50de259ace1e0553fe2646f5/data/; base-uri 'none'; form-action 'none'">
+  <meta name="referrer" content="no-referrer">
+  <meta name="theme-color" content="#f6f7fb">
+  <title>TriNet Studio · Quốc ngữ, CVNSS4.0 và Base27</title>
+  <meta name="description" content="Chuyển đổi chữ viết tiếng Việt, xem âm vị và khám phá Base27 qua đồ thị trit. Tích hợp TriNet với BitNet, Piper và PhoWhisper.">
+  <link rel="canonical" href="https://xulytiengviet.github.io/TriNet/">
+  <link rel="icon" type="image/svg+xml" href="./web/mark.svg">
+  <link rel="preload" href="./web/manrope-vi.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="./web/site.css">
+  <script type="module" src="./web/studio.mjs"></script>
+</head>
+<body>
+  <svg width="0" height="0" class="sprite" aria-hidden="true">
+    <symbol id="i-git" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M12 .8a11.2 11.2 0 0 0-3.54 21.84c.56.1.76-.24.76-.54v-2.07c-3.13.68-3.79-1.33-3.79-1.33-.5-1.29-1.24-1.64-1.24-1.64-1.02-.69.08-.68.08-.68 1.13.08 1.72 1.16 1.72 1.16 1 1.72 2.63 1.23 3.27.94.1-.73.39-1.23.71-1.52-2.5-.28-5.12-1.25-5.12-5.54 0-1.23.44-2.24 1.15-3.02-.12-.28-.5-1.43.11-2.98 0 0 .94-.3 3.08 1.15a10.75 10.75 0 0 1 5.62 0c2.14-1.45 3.08-1.15 3.08-1.15.61 1.55.23 2.7.11 2.98.72.78 1.15 1.79 1.15 3.02 0 4.31-2.63 5.26-5.13 5.54.4.35.76 1.03.76 2.08v3.05c0 .3.2.65.77.54A11.2 11.2 0 0 0 12 .8Z"/></symbol>
+    <symbol id="i-terminal" viewBox="0 0 24 24"><path d="m4 6 6 6-6 6m9 0h7"/></symbol>
+    <symbol id="i-bench" viewBox="0 0 24 24"><path d="M4 20V10m7 10V4m7 16v-7" stroke-width="3"/></symbol>
+    <symbol id="i-panels" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M3 10h18M10 10v10"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M6 18 18 6M7 6h11v11"/></symbol>
+    <symbol id="i-swap" viewBox="0 0 24 24"><path d="M4 7h16l-4-4m4 14H4l4 4"/></symbol>
+    <symbol id="i-copy" viewBox="0 0 24 24"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M15 5V4a1 1 0 0 0-1-1H5a2 2 0 0 0-2 2v9a1 1 0 0 0 1 1h1"/></symbol>
+    <symbol id="i-sound" viewBox="0 0 24 24"><path d="M11 5 6 9H3v6h3l5 4zm4.5 4c1.6 1.7 1.6 4.3 0 6M19 6c3.2 3.4 3.2 8.6 0 12"/></symbol>
+    <symbol id="i-mic" viewBox="0 0 24 24"><rect x="9" y="2" width="6" height="13" rx="3"/><path d="M5 11v1a7 7 0 0 0 14 0v-1m-7 8v3"/></symbol>
+    <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></symbol>
+    <symbol id="i-upload" viewBox="0 0 24 24"><path d="M12 15V3M7 8l5-5 5 5M4 16v4h16v-4"/></symbol>
+    <symbol id="i-down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+    <symbol id="i-graph" viewBox="0 0 24 24"><path d="M2 13h4l4-9 4 16 4-9h4"/></symbol>
+    <symbol id="i-grid" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 10h18M3 15h18M10 4v16"/></symbol>
+    <symbol id="i-samples" viewBox="0 0 24 24"><rect x="8" y="3" width="12" height="16" rx="2"/><path d="M4 7v13a2 2 0 0 0 2 2h10M11 8h6m-6 4h4"/></symbol>
+    <symbol id="i-sliders" viewBox="0 0 24 24"><path d="M4 7h4m5 0h7M4 17h9m5 0h2"/><circle cx="10.5" cy="7" r="2.5"/><circle cx="15.5" cy="17" r="2.5"/></symbol>
+    <symbol id="i-x" viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"/></symbol>
+    <symbol id="i-code" viewBox="0 0 24 24"><path d="m7 7-5 5 5 5m10-10 5 5-5 5M14 4l-4 16"/></symbol>
+    <symbol id="i-book" viewBox="0 0 24 24"><path d="M12 6Q8 3 3 5v14q5-2 9 1 4-3 9-1V5q-5-2-9 1Zm0 0v14"/></symbol>
+    <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3m-4 4v3"/></symbol>
+    <symbol id="i-wave" viewBox="0 0 24 24"><path d="M3 10v4m4-9v14m5-17v20m5-15v10m4-7v4" stroke-width="2.5"/></symbol>
+  </svg>
+  <a class="skip" href="#main">Đến nội dung</a>
+  <header>
+    <div class="wrap nav">
+      <a href="#studio" class="brand"><img src="./web/mark.svg" width="32" height="30" alt="">TriNet</a>
+      <nav aria-label="Chính">
+        <a href="#studio" aria-current="page"><svg class="icon" aria-hidden="true"><use href="#i-panels"/></svg>Studio</a>
+        <a href="#tich-hop"><svg class="icon" aria-hidden="true"><use href="#i-terminal"/></svg>Tích hợp</a>
+        <a href="#kiem-chung"><svg class="icon" aria-hidden="true"><use href="#i-bench"/></svg>Kiểm chứng</a>
+      </nav>
+      <a class="github" href="https://github.com/xulytiengviet/TriNet"><svg class="icon" aria-hidden="true"><use href="#i-git"/></svg>GitHub <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+    </div>
+  </header>
+  <main id="main" class="wrap" tabindex="-1">
+    <noscript>Bật JavaScript để dùng Studio. Bạn cũng có thể <a href="https://github.com/xulytiengviet/TriNet/tree/main/trinet">chạy TriNet trên máy</a>.</noscript>
+    <section id="studio" class="page">
+      <div class="intro">
+        <div>
+          <h1>Studio tiếng Việt</h1>
+          <p>Chuyển đổi chữ viết và khám phá từng âm tiết qua âm vị, Base27 và trit.</p>
+        </div>
+        <div class="toolbar">
+          <label class="button picker"><svg class="icon" aria-hidden="true"><use href="#i-samples"/></svg>Câu mẫu <svg class="icon" aria-hidden="true"><use href="#i-down"/></svg>
+            <select id="example" aria-label="Chèn câu mẫu">
+              <option value="" disabled selected>Chọn một câu</option>
+              <option value="0">Tôi yêu tiếng Việt</option>
+              <option value="1">Sáu thanh điệu</option>
+              <option value="2">Mã có nhiều cách viết</option>
+              <option value="3">Tên riêng và ký hiệu</option>
+            </select>
+          </label>
+          <button id="sources" class="button accent" aria-haspopup="dialog"><svg class="icon" aria-hidden="true"><use href="#i-sliders"/></svg>Nguồn dữ liệu</button>
+        </div>
+      </div>
+      <div class="editor card">
+        <div class="pane">
+          <div class="bar">
+            <label class="picker format"><span id="from-label">Quốc ngữ</span><svg class="icon" aria-hidden="true"><use href="#i-down"/></svg>
+              <select id="from" aria-label="Dạng đầu vào"><option value="cqn">Quốc ngữ</option><option value="cvss">CVNSS4.0</option><option value="cvn" disabled>CVN (cần bộ chuyển đổi)</option></select>
+            </label>
+            <button id="clear" class="flat square" title="Xóa đầu vào" aria-label="Xóa đầu vào"><svg class="icon" aria-hidden="true"><use href="#i-x"/></svg></button>
+          </div>
+          <textarea id="input" maxlength="4000" aria-label="Văn bản đầu vào" placeholder="Gõ hoặc dán văn bản…" spellcheck="false" autocapitalize="off" autocomplete="off">Tôi yêu tiếng Việt.</textarea>
+          <div class="bar bottom">
+            <div class="actions">
+              <button class="flat" id="say" aria-haspopup="dialog"><svg class="icon" aria-hidden="true"><use href="#i-sound"/></svg>Nghe</button>
+              <button class="flat" id="dictate" aria-haspopup="dialog"><svg class="icon" aria-hidden="true"><use href="#i-mic"/></svg>Nói</button>
+            </div>
+            <span id="count" class="minor"></span>
+          </div>
+        </div>
+        <button id="swap" class="swap" title="Đảo chiều, dùng kết quả làm đầu vào" aria-label="Đảo chiều chuyển đổi"><svg class="icon" aria-hidden="true"><use href="#i-swap"/></svg></button>
+        <div class="pane target">
+          <div class="bar">
+            <label class="picker format"><span id="to-label">CVNSS4.0</span><svg class="icon" aria-hidden="true"><use href="#i-down"/></svg>
+              <select id="to" aria-label="Dạng đầu ra"><option value="cqn">Quốc ngữ</option><option value="cvss" selected>CVNSS4.0</option><option value="cvn" disabled>CVN (cần bộ chuyển đổi)</option></select>
+            </label>
+            <span class="minor" id="mode" role="status">Đang tải…</span>
+          </div>
+          <div id="result" class="output" aria-label="Kết quả chuyển đổi" role="group" tabindex="0"></div>
+          <div class="bar bottom">
+            <div class="actions">
+              <button id="copy" class="flat"><svg class="icon" aria-hidden="true"><use href="#i-copy"/></svg>Sao chép</button>
+              <button id="json" class="flat" title="Tải phân tích và token dạng JSON"><svg class="icon" aria-hidden="true"><use href="#i-download"/></svg>JSON</button>
+            </div>
+            <span id="stats" class="minor" role="status"></span>
+          </div>
+        </div>
+      </div>
+      <p class="notice" id="fallback" hidden>Chưa tải được B27-G2P. Chỉ các âm tiết trong câu mẫu được tra cứu. <button id="retry" class="inline">Thử lại</button> hoặc nạp bộ chuyển đổi trong Nguồn dữ liệu.</p>
+
+      <div class="inspect-head bar">
+        <h2>Phân tích âm tiết</h2>
+        <button class="flat" id="alphabet" aria-haspopup="dialog"><svg class="icon" aria-hidden="true"><use href="#i-book"/></svg>Bảng Base27</button>
+      </div>
+      <section class="inspect card" aria-label="Phân tích chi tiết">
+        <div class="facts">
+          <div id="syllables" class="syllables" role="group" aria-label="Chọn âm tiết"></div>
+          <div id="detail">
+            <div class="reading"><h3 id="spelling"></h3><span class="tone" id="tone"></span></div>
+            <dl>
+              <dt id="phone-title">Âm vị</dt><dd id="phone"></dd>
+              <dt id="forms-title">Cách viết</dt><dd id="forms"></dd>
+            </dl>
+            <p id="caution" class="caution" hidden></p>
+          </div>
+          <p id="empty" hidden>Nhập văn bản hoặc chọn một câu mẫu để phân tích.</p>
+        </div>
+        <div class="plot">
+          <div class="bar">
+            <h3><svg class="icon" aria-hidden="true"><use href="#i-wave"/></svg>Trit cân bằng</h3>
+            <div class="switch" role="group" aria-label="Hiển thị trit">
+              <button id="chart-view" aria-pressed="true" aria-label="Đồ thị" title="Đồ thị"><svg class="icon" aria-hidden="true"><use href="#i-graph"/></svg></button>
+              <button id="table-view" aria-pressed="false" aria-label="Bảng số" title="Bảng số"><svg class="icon" aria-hidden="true"><use href="#i-grid"/></svg></button>
+            </div>
+          </div>
+          <div id="plot-body"></div>
+        </div>
+      </section>
+      <details id="tokens" class="token-box">
+        <summary><svg class="icon" aria-hidden="true"><use href="#i-code"/></svg>Token Quốc ngữ <span id="check"></span><svg class="icon" aria-hidden="true"><use href="#i-down"/></svg></summary>
+        <p>TriNet chỉ dùng mã lõi khi giải ngược được đúng nguyên văn. Các phần còn lại dùng byte UTF-8. Đồ thị ở trên minh họa mã viết thường của âm tiết. Phép khôi phục kiểm tra bản Quốc ngữ bằng nguồn dữ liệu đang chọn.</p>
+        <div class="legend"><span>0–26 · Base27</span><span>27–282 · UTF-8</span><span>283 · BOS</span><span>284 · EOS</span><span>285 · PAD</span></div>
+        <pre id="ids"></pre>
+      </details>
+    </section>
+    <section id="tich-hop" class="page" hidden>
+      <div class="intro">
+        <div><h1>Chạy TriNet trên máy</h1>
+          <p>Node.js 22+ xử lý văn bản. Python 3.12 kết nối các mô hình tiếng nói.</p></div>
+        <a class="button" href="https://github.com/xulytiengviet/TriNet/blob/main/trinet/README.md"><svg class="icon" aria-hidden="true"><use href="#i-book"/></svg>Hướng dẫn đầy đủ <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+      </div>
+      <section class="card article">
+        <div class="bar"><h2>1. Chuẩn bị mã nguồn</h2>
+          <label class="picker button"><span id="os-name">PowerShell</span><svg class="icon" aria-hidden="true"><use href="#i-down"/></svg>
+            <select id="os" aria-label="Hệ lệnh"><option value="win">PowerShell</option><option value="sh">Bash</option></select>
+          </label>
+        </div>
+        <p>Thay đường dẫn ví dụ bằng tệp Audit-Safe 5.0 đã được cấp cho bạn. Lệnh <code>audit</code> kiểm tra bộ chuyển đổi.</p>
+        <div class="command"><pre id="setup"></pre><button class="square" data-copy="setup" aria-label="Sao chép lệnh chuẩn bị"><svg class="icon" aria-hidden="true"><use href="#i-copy"/></svg></button></div>
+      </section>
+      <section class="card article">
+        <h2>2. Chọn tác vụ</h2>
+        <nav class="tasks" aria-label="Tác vụ">
+          <a href="#van-ban"><svg class="icon" aria-hidden="true"><use href="#i-code"/></svg>Văn bản</a>
+          <a href="#llm"><svg class="icon" aria-hidden="true"><use href="#i-terminal"/></svg>LLM</a>
+          <a href="#tts"><svg class="icon" aria-hidden="true"><use href="#i-sound"/></svg>TTS</a>
+          <a href="#stt"><svg class="icon" aria-hidden="true"><use href="#i-mic"/></svg>STT</a>
+        </nav>
+        <h3 id="task-title"></h3>
+        <p id="task-desc"></p>
+        <div class="command"><pre id="command"></pre><button class="square" data-copy="command" aria-label="Sao chép lệnh tác vụ"><svg class="icon" aria-hidden="true"><use href="#i-copy"/></svg></button></div>
+        <p id="task-note"></p>
+        <a class="text-link" id="task-guide" href="https://github.com/xulytiengviet/TriNet/blob/main/trinet/README.md">Xem cấu hình và tệp cần chuẩn bị <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+      </section>
+      <section class="article lineage">
+        <h2>Các thành phần của TriNet</h2>
+        <p><a href="https://github.com/xulytiengviet/TriNet/blob/main/trinet/core.mjs">Lõi văn bản</a> tạo <code>trinet.ir/1</code> gồm chỉ số UTF-16, nguyên văn, ba cách viết và thanh điệu. Bộ chọn ngữ cảnh dùng Viterbi để cân nhắc các âm tiết liền nhau. Ba trit của mỗi ký hiệu Base27 phục vụ biểu diễn văn bản. BitNet có tokenizer và trọng số tam phân riêng.</p>
+        <p><a href="https://github.com/xulytiengviet/trit-engine/tree/5585f1b91133a9aa51e2148608e7eda4fec56864/vnt">trit-engine</a> cung cấp giao diện tham chiếu cho LLM và Orbiq. <a href="https://github.com/xulytiengviet/B27-G2P">B27-G2P</a> cung cấp bảng đối chiếu và cách đọc. Các mô hình, bộ dữ liệu và bộ chuyển đổi có điều kiện sử dụng riêng.</p>
+      </section>
+    </section>
+    <section id="kiem-chung" class="page" hidden>
+      <div class="intro">
+        <div><h1>Kết quả kiểm chứng</h1>
+          <p>Các phép đo TriNet v0.1 trên CPU AMD EPYC 9V74, Linux x86-64.</p></div>
+        <a href="https://github.com/xulytiengviet/TriNet/blob/main/trinet/VALIDATION.md" class="button"><svg class="icon" aria-hidden="true"><use href="#i-book"/></svg>Báo cáo &amp; cách tái lập <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+      </div>
+      <section class="card article">
+        <h2>Nhận dạng tiếng Việt</h2>
+        <p>WER đếm lỗi theo đơn vị cách nhau bởi khoảng trắng. CER đếm lỗi ký tự, giữ dấu tiếng Việt. Tỷ lệ thấp hơn là tốt hơn.</p>
+        <div class="matrix"><table>
+          <caption>40 bản ghi đầu của tập kiểm tra FLEURS tiếng Việt</caption>
+          <thead><tr><th scope="col">Mô hình</th><th scope="col">WER</th><th scope="col">CER</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">PhoWhisper-small INT8</th><td>11,08%</td><td>7,13%</td></tr>
+            <tr><th scope="row">Vosk small-vn-0.4</th><td>59,34%</td><td>51,56%</td></tr>
+          </tbody>
+        </table></div>
+        <p>20 bản ghi đầu được dùng để chỉnh cách tách vùng tiếng nói. Trên 20 bản ghi tiếp theo, PhoWhisper đạt WER <strong>13,03%</strong> và CER <strong>7,95%</strong>. Cần thêm dữ liệu để đánh giá giọng vùng miền và hội thoại tự do.</p>
+      </section>
+      <div class="results">
+        <article class="card"><h3>Chính tả</h3><p><strong>19.440/19.440 mã</strong> khớp cách viết Quốc ngữ mặc định trong B27-G2P. Vẫn có 56 nhóm vần mơ hồ, trong đó có 5 nhóm va chạm trọng yếu. Độ phủ âm vị được tính riêng.</p></article>
+        <article class="card"><h3>Tổng hợp tiếng nói</h3><p>Piper và eSpeak NG xuất WAV mono PCM16 ở 22.050 Hz. PhoWhisper nhận lại đủ bốn từ của câu mẫu do Piper đọc. Chưa có điểm chất lượng giọng từ người nghe.</p></article>
+        <article class="card"><h3>Mô hình ngôn ngữ</h3><p>BitNet I2_S khớp 4 mẫu hội thoại và 8 chuỗi ID với tokenizer Microsoft. Mô hình trả lời đúng phép cộng 2 + 2 và lặp từ ở câu hỏi về thủ đô Việt Nam.</p></article>
+      </div>
+      <a class="text-link" href="https://github.com/xulytiengviet/TriNet/actions">Xem các lần kiểm thử và triển khai <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+    </section>
+  </main>
+  <footer class="wrap">
+    <span>TriNet <span aria-hidden="true">·</span> <a href="https://github.com/xulytiengviet">Long Ngo</a></span>
+    <a href="https://github.com/xulytiengviet/TriNet/blob/main/trinet/README.md">Tài liệu kỹ thuật <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+  </footer>
+
+  <dialog id="source-dialog" aria-labelledby="source-dialog-title">
+    <div class="bar"><h2 id="source-dialog-title">Nguồn dữ liệu</h2>
+      <button class="flat square close" aria-label="Đóng" autofocus><svg class="icon" aria-hidden="true"><use href="#i-x"/></svg></button>
+    </div>
+    <h3>Bảng tra B27-G2P</h3>
+    <p>Studio tải hai bảng từ GitHub, kiểm tra SHA-256 rồi tra cứu trên máy. Bảng này có 19.440 mã, dùng cách viết mặc định và giữ nguyên các từ chưa nhận diện. Ở chiều Quốc ngữ sang CVNSS4.0, 65 dòng trong bảng cho kết quả khác bộ chuyển đổi đầy đủ. Khi giải mã, bạn có thể chọn cách viết ngay trong phần phân tích.</p>
+    <p id="registry-state" role="status"></p>
+    <button id="try-data" class="button" hidden>Tải lại bảng tra</button>
+    <h3>Bộ chuyển đổi cục bộ</h3>
+    <p>Nạp tệp JavaScript Audit-Safe 5.0 được cấp riêng để dùng cả Quốc ngữ, CVN và CVNSS4.0. Studio chỉ chạy đúng tệp có SHA-256 sau.</p>
+    <code id="hash"></code>
+    <div class="actions load">
+      <input type="file" accept=".js,.cjs" id="file" hidden>
+      <button class="button primary" id="choose-file"><svg class="icon" aria-hidden="true"><use href="#i-upload"/></svg>Chọn tệp trên máy</button>
+      <button class="button" id="unload" hidden>Gỡ tệp</button>
+    </div>
+    <p id="file-state" role="status"></p>
+    <p class="privacy"><svg class="icon" aria-hidden="true"><use href="#i-lock"/></svg>Tệp và văn bản chỉ ở trong phiên làm việc. Các nút Nghe và Nói có thông báo riêng khi dùng dịch vụ giọng nói.</p>
+    <p class="credit">CVNSS4.0 do Trần Tư Bình và Kiều Trường Lâm xây dựng. <a href="https://github.com/xulytiengviet/B27-G2P/blob/41c727e6f26df0cf50de259ace1e0553fe2646f5/NOTICE">Nguồn âm vị và giấy phép</a>.</p>
+  </dialog>
+  <dialog id="alphabet-dialog" aria-labelledby="alphabet-dialog-title">
+    <div class="bar"><h2 id="alphabet-dialog-title">Bảng Base27</h2>
+      <button class="flat square close" aria-label="Đóng" autofocus><svg class="icon" aria-hidden="true"><use href="#i-x"/></svg></button>
+    </div>
+    <p>Chọn một trong 27 ký hiệu để xem ba trit cân bằng. Ký hiệu ␣ là khoảng trắng.</p>
+    <div id="symbols" role="group" aria-label="Chọn ký hiệu Base27"></div>
+    <div class="formula"><strong id="symbol"></strong><code id="formula" role="status"></code></div>
+  </dialog>
+  <dialog id="voice-dialog" aria-labelledby="voice-dialog-title">
+    <div class="bar"><h2 id="voice-dialog-title">Đọc Quốc ngữ</h2>
+      <button class="flat square close" aria-label="Đóng" autofocus><svg class="icon" aria-hidden="true"><use href="#i-x"/></svg></button>
+    </div>
+    <p>Giọng có nhãn “trực tuyến” có thể gửi văn bản cho nhà cung cấp. Chọn giọng trên máy để đọc cục bộ.</p>
+    <label for="voice">Giọng tiếng Việt</label>
+    <select id="voice"></select>
+    <div class="actions">
+      <button class="button primary" id="play"><svg class="icon" aria-hidden="true"><use href="#i-sound"/></svg>Phát</button>
+      <button class="button" id="pause" disabled>Dừng</button>
+    </div>
+    <p id="voice-state" role="status"></p>
+    <a href="#tts" class="text-link">Tạo WAV trên máy bằng Piper <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+  </dialog>
+  <dialog id="mic-dialog" aria-labelledby="mic-dialog-title">
+    <div class="bar"><h2 id="mic-dialog-title">Nhập bằng giọng nói</h2>
+      <button class="flat square close" aria-label="Đóng" autofocus><svg class="icon" aria-hidden="true"><use href="#i-x"/></svg></button>
+    </div>
+    <p>Trình duyệt có thể gửi âm thanh đến dịch vụ nhận dạng của nhà cung cấp. Chỉ bật mic nếu bạn đồng ý. Bạn có thể xem lại bản chép trước khi thay nội dung ô nhập.</p>
+    <p id="mic-state" role="status"></p>
+    <blockquote id="transcript" hidden></blockquote>
+    <div class="actions">
+      <button class="button primary" id="record"><svg class="icon" aria-hidden="true"><use href="#i-mic"/></svg>Bật mic</button>
+      <button class="button" id="stop" hidden>Dừng thu</button>
+      <button class="button" id="apply-speech" hidden>Dùng bản chép</button>
+    </div>
+    <a href="#stt" class="text-link">Nhận dạng WAV trên máy bằng PhoWhisper <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+  </dialog>
+  <div id="toast" role="status"></div>
+</body>
+</html>

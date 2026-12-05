@@ -2,6 +2,34 @@
 
 Lõi JavaScript chạy trên Node 22 trở lên. Các backend tiếng nói chạy bằng Python. Máy có thể suy luận ngoại tuyến sau khi đã cài các gói và đặt các tệp mô hình trên đĩa.
 
+## TriNet Studio
+
+[Mở Studio](https://xulytiengviet.github.io/TriNet/) trong một trình duyệt hiện đại. Chọn dạng đầu vào hoặc dùng nút đảo chiều để đưa kết quả sang ô nhập. Bấm một âm tiết để xem thanh, âm vị, các cách viết và ba trit cho từng ký hiệu của mã viết thường. Khi giải mã `mil`, bạn có thể chọn `mỳ` thay cho `mì`. Kết quả Quốc ngữ, giọng đọc và token cập nhật theo lựa chọn. Tên nước ngoài trùng âm tiết hợp lệ có thể được chuyển đổi. Dùng CLI với `--protect` nếu cần bảo toàn các tên đó.
+
+| Chế độ | Phạm vi |
+|---|---|
+| Bản mẫu | 16 mã trong bốn ví dụ có sẵn. Các từ khác giữ nguyên. Dùng được khi chưa tải bảng. |
+| B27-G2P | Tra Quốc ngữ và CVNSS4.0 bằng hai tệp dữ liệu công khai có SHA-256 cố định. Ưu tiên mã khớp chiều thuận, rồi theo thứ tự ASCII. Chỉ nhận cách viết phụ nếu xác định được duy nhất một mã. |
+| Audit-Safe 5.0 | Trong **Nguồn dữ liệu**, chọn tệp được cấp riêng. Trang kiểm tra SHA-256 trước khi thực thi, gọi `selfTest()`, rồi dùng cùng lõi với CLI. Kích hoạt thêm CVN. Bảng B27-G2P vẫn cần cho âm vị. |
+
+Trong JSON tải về, `analysis.schema` phân biệt `trinet.registry/1` và `trinet.ir/1`. Các lựa chọn chủ động mang cờ `manual`. `readings` ghi rõ trường hợp suy ra từ quy tắc, thiếu cách đọc hoặc khác mục từ. `tokens.cqn` là văn bản dùng để tạo `tokens.ids`. `tokens.exact` so sánh kết quả khôi phục với chuỗi Quốc ngữ đó bằng chính nguồn dữ liệu đang chọn. Muốn giữ mã CVSS gốc khi có nhiều mã cùng cách đọc, lưu `analysis.original`.
+
+Studio không ghi văn bản hoặc bộ chuyển đổi vào bộ nhớ lưu trữ của trình duyệt. Trang tải dữ liệu tĩnh từ GitHub. Nghe và Nói dùng dịch vụ của trình duyệt sau thao tác xác nhận. Nhà cung cấp giọng trực tuyến có thể nhận văn bản hoặc âm thanh. [Chạy trên máy](https://xulytiengviet.github.io/TriNet/#tich-hop) nếu cần xử lý riêng tư với mô hình đã tải.
+
+### Xuất bản và kiểm thử
+
+GitHub Pages dùng `main` tại `/ (root)`. `_config.yml` liệt kê các tài nguyên trang và mô-đun được phép xuất bản. Khi thêm mô-đun trình duyệt, thêm tên vào danh sách và kiểm tra URL dưới `/TriNet/`. Tài liệu và mẫu mã trong submodule `3rdparty/llama.cpp` phải được loại khỏi bước Liquid. Giấy phép của phông Manrope nằm tại [OFL.txt](../web/OFL.txt). [Nguồn âm vị và ghi công](https://github.com/xulytiengviet/B27-G2P/blob/41c727e6f26df0cf50de259ace1e0553fe2646f5/NOTICE).
+
+Xem thử tại `http://127.0.0.1:8000` bằng `python -m http.server 8000 --bind 127.0.0.1` từ thư mục gốc. Để chạy các bài thử trình duyệt, chuẩn bị [B27-G2P](#giọng-nói-cục-bộ) đúng phiên bản và đặt `B27_G2P_DIR`. Trên Windows, giữ nguyên byte LF của hai bảng khi checkout, ví dụ dùng `git -c core.autocrlf=false clone`. `CVNSS_CONVERTER` là tùy chọn cho các bài thử bổ sung.
+
+```sh
+export B27_G2P_DIR=../B27-G2P
+python -m pip install playwright==1.62.0
+python -m playwright install chromium --only-shell
+node --test trinet/test/studio.test.mjs
+python trinet/test/browser.py
+```
+
 ## Nạp converter
 
 `CVNSS_CONVERTER` trỏ tới bản JavaScript CVNSS4.0 5.0.0-audit-safe do Dai-Long Ngo-Hoàng (Long Ngo) cung cấp. Bộ nạp xác minh SHA-256 `8137cdf0949444f5e7cec215befc9391d768701c9dafc5f93adcf3d0e58ba708` trước khi nạp đúng các byte đó và gọi `selfTest()` một lần. Converter là thành phần độc quyền được cung cấp riêng. Có thể truyền `--converter` trên từng lệnh.

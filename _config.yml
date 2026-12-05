@@ -1,0 +1,22 @@
+# GitHub Pages builds main from /. Never process upstream BitNet/llama.cpp
+# templates as Liquid. Jekyll 3 matches include entries by basename.
+title: TriNet
+lang: vi
+readme_index:
+  enabled: false
+exclude: ["*"]
+include:
+  - index.html
+  - web
+  - trinet
+  - core.mjs
+  - tokens.mjs
+  - context.mjs
+  - studio.mjs
+  - registry.mjs
+  - plot.mjs
+  - speech.mjs
+  - site.css
+  - mark.svg
+  - manrope-vi.woff2
+  - OFL.txt

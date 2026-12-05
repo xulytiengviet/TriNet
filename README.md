@@ -1,5 +1,9 @@
 # TriNet · Lõi xử lý tiếng Việt CVNSS4.0
 
+[**Mở TriNet Studio**](https://xulytiengviet.github.io/TriNet/) · [Tích hợp LLM, TTS và STT](https://xulytiengviet.github.io/TriNet/#tich-hop) · [Kiểm chứng](https://xulytiengviet.github.io/TriNet/#kiem-chung)
+
+Studio chạy trong trình duyệt. Nhập Quốc ngữ hoặc CVNSS4.0, bấm vào một âm tiết để xem cách viết, thanh điệu, âm vị và đồ thị trit. Khi giải mã, có thể chọn giữa các cách viết cùng mã rồi tải kết quả dạng JSON. Bảng B27-G2P công khai hỗ trợ tra cứu hai chiều. Để bật thêm CVN, nạp tệp Audit-Safe được cấp riêng trong **Nguồn dữ liệu**. [Hướng dẫn Studio và GitHub Pages](trinet/README.md#trinet-studio)
+
 TriNet v0.1 bổ sung một biểu diễn dùng chung cho văn bản, mô hình ngôn ngữ và tiếng nói trên nền bitnet.cpp. Mỗi âm tiết giữ nguyên văn, vị trí, dạng Quốc ngữ, CVN, CVSS, thanh điệu và các cách giải mã. Chẳng hạn, `mil` có thể trả về “mì” hoặc “mỳ”. Bộ phân giải có thể học cách chọn từ ngữ cảnh trong ngữ liệu của ứng dụng.
 
 | Luồng | Chức năng |

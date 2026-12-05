@@ -1,9 +1,9 @@
 name: TriNet core
 on:
   push:
-    paths: ['trinet/**', '.github/workflows/trinet.yml']
+    paths: ['trinet/**', 'web/**', 'index.html', '_config.yml', '.github/workflows/trinet.yml']
   pull_request:
-    paths: ['trinet/**', '.github/workflows/trinet.yml']
+    paths: ['trinet/**', 'web/**', 'index.html', '_config.yml', '.github/workflows/trinet.yml']
   workflow_dispatch:
 permissions:
   contents: read
@@ -26,3 +26,34 @@ jobs:
         run: |
           node --test trinet/test/*.test.mjs
           python -m unittest discover -s trinet/test -p "test_*.py"
+  studio:
+    runs-on: ubuntu-latest
+    env:
+      B27_G2P_DIR: b27-data
+    steps:
+      - uses: actions/checkout@v4
+      - name: Fetch only the two public B27-G2P tables
+        uses: actions/checkout@v4
+        with:
+          repository: xulytiengviet/B27-G2P
+          ref: 41c727e6f26df0cf50de259ace1e0553fe2646f5
+          path: b27-data
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /data/registry-v1.tsv
+            /data/ambiguity.jsonl
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Check data digests and all registry entries
+        run: node --test trinet/test/studio.test.mjs
+      - name: Exercise desktop and mobile UI
+        run: |
+          python -m pip install playwright==1.62.0
+          export CHROME_BIN="$(command -v google-chrome || true)"
+          if [ -z "$CHROME_BIN" ]; then python -m playwright install chromium --only-shell; fi
+          python trinet/test/browser.py
