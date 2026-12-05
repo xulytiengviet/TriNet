@@ -41,7 +41,8 @@ export function decodeTokens(core, ids) {
     code = '';
   }
   function flushBytes() {
-    if (bytes.length) parts.push(strictUtf8.decode(Uint8Array.from(bytes)));
+    if (!bytes.length) return;
+    parts.push(strictUtf8.decode(Uint8Array.from(bytes)));
     bytes = [];
   }
   for (let i = 1; i < ids.length; ++i) {

@@ -1,0 +1,28 @@
+name: TriNet core
+on:
+  push:
+    paths: ['trinet/**', '.github/workflows/trinet.yml']
+  pull_request:
+    paths: ['trinet/**', '.github/workflows/trinet.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  contracts:
+    runs-on: ${{ matrix.os }}
+    strategy:
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Test public contracts
+        shell: bash
+        run: |
+          node --test trinet/test/*.test.mjs
+          python -m unittest discover -s trinet/test -p "test_*.py"

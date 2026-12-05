@@ -23,19 +23,25 @@ def distance(reference, hypothesis):
     return previous[-1]
 
 
-def manifest_rows(path, model, engine):
+def manifest_rows(path, model, engine, offset):
     with path.open(encoding="utf-8") as f:
-        for line in f:
+        for line in islice(f, offset, None):
             row = json.loads(line)
             yield row["text"], transcribe(engine, model, path.parent / row["wav"])["text"]
 
 
-def fleurs_rows(path, model, engine):
+def fleurs_rows(path, model, engine, offset):
     import numpy as np
     import pyarrow.parquet as pq
     from scipy.io import wavfile
 
     for batch in pq.ParquetFile(path).iter_batches(batch_size=4, columns=["transcription", "audio"]):
+        if offset >= batch.num_rows:
+            offset -= batch.num_rows
+            continue
+        if offset:
+            batch = batch.slice(offset)
+            offset = 0
         for row in batch.to_pylist():
             rate, signal = wavfile.read(io.BytesIO(row["audio"]["bytes"]))
             if signal.ndim != 1 or rate != 16000:
@@ -78,10 +84,11 @@ if __name__ == "__main__":
     src.add_argument("--manifest", type=Path, help="JSONL with wav and text, paths relative to manifest")
     src.add_argument("--fleurs", type=Path, help="Vietnamese test parquet in published row order")
     p.add_argument("--limit", type=int)
+    p.add_argument("--offset", type=int, default=0, help="skip rows before decoding")
     args = p.parse_args()
-    if args.limit is not None and args.limit < 1:
-        p.error("--limit must be positive")
+    if args.offset < 0 or (args.limit is not None and args.limit < 1):
+        p.error("--offset must be nonnegative and --limit positive")
     model = load_asr(args.engine, args.model, args.threads)
-    rows = (fleurs_rows(args.fleurs, model, args.engine) if args.fleurs
-            else manifest_rows(args.manifest, model, args.engine))
+    rows = (fleurs_rows(args.fleurs, model, args.engine, args.offset) if args.fleurs
+            else manifest_rows(args.manifest, model, args.engine, args.offset))
     print(json.dumps(evaluate(islice(rows, args.limit)), indent=2))

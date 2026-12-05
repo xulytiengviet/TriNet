@@ -50,6 +50,8 @@ def espeak_wav(text):
 
 
 def piper_wav(text, path):
+    import onnxruntime
+    onnxruntime.disable_telemetry_events()
     from piper import PiperVoice
 
     voice = PiperVoice.load(str(path), use_cuda=False)
@@ -66,11 +68,14 @@ def load_asr(engine, model_dir, threads=4):
         import vosk
         vosk.SetLogLevel(-1)
         return vosk.Model(str(model_dir))
-    from faster_whisper import WhisperModel
+    import onnxruntime
+    onnxruntime.disable_telemetry_events()
+    from faster_whisper import BatchedInferencePipeline, WhisperModel
     if threads < 1 or not all((model_dir / f).is_file() for f in ("model.bin", "tokenizer.json")):
         raise ValueError("PhoWhisper needs local CTranslate2 weights, tokenizer.json and positive threads.")
-    return WhisperModel(str(model_dir), device="cpu", compute_type="int8",
-                        cpu_threads=threads, local_files_only=True)
+    model = WhisperModel(str(model_dir), device="cpu", compute_type="int8",
+                         cpu_threads=threads, local_files_only=True)
+    return BatchedInferencePipeline(model=model)
 
 
 def recognize_vosk(model, rate, chunks):
@@ -87,14 +92,18 @@ def recognize_vosk(model, rate, chunks):
 
 
 def recognize_whisper(model, audio):
-    segments, _ = model.transcribe(audio, language="vi", task="transcribe", beam_size=3,
-                                   temperature=0.0, condition_on_previous_text=False, word_timestamps=True)
+    # Decode each speech chunk once. On short clips repeated timestamp seeking
+    # can decode the padded tail and append unrelated speech to a valid transcript.
+    segments, _ = model.transcribe(audio, language="vi", task="transcribe", beam_size=3, batch_size=1,
+                                   vad_filter=True, temperature=0.0, condition_on_previous_text=False,
+                                   word_timestamps=True)
     text, words = [], []
     for segment in segments:
-        text.append(segment.text)
+        if segment.text.strip():
+            text.append(segment.text.strip())
         for word in segment.words or []:
             words.append(dict(word=word.word.strip(), start=word.start, end=word.end, conf=word.probability))
-    return {"text": "".join(text).strip(), "words": words}
+    return {"text": " ".join(text), "words": words}
 
 
 def transcribe(engine, model, path):

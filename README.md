@@ -1,3 +1,24 @@
+# TriNet · Lõi xử lý tiếng Việt CVNSS4.0
+
+TriNet v0.1 bổ sung một biểu diễn dùng chung cho văn bản, mô hình ngôn ngữ và tiếng nói trên nền bitnet.cpp. Mỗi âm tiết giữ nguyên văn, vị trí, dạng Quốc ngữ, CVN, CVSS, thanh điệu và các cách giải mã. Chẳng hạn, `mil` có thể trả về “mì” hoặc “mỳ”. Bộ phân giải có thể học cách chọn từ ngữ cảnh trong ngữ liệu của ứng dụng.
+
+| Luồng | Chức năng |
+|---|---|
+| Văn bản | Token Base27, ba trit cân bằng mỗi ký hiệu lõi, UTF-8 cho phần cần giữ nguyên, hoàn nguyên cả NFD và kiểu chữ. |
+| LLM | Chạy GGUF I2_S chính thức của Microsoft trên CPU. TriNet chuyển đầu vào về Quốc ngữ cho tokenizer của checkpoint và phân tích lại câu trả lời. |
+| TTS | Tra cách đọc qua B27-G2P, tạo WAV tiếng Việt cục bộ bằng Piper hoặc eSpeak NG, hoặc gọi máy chủ Orbiq. |
+| STT | Nhận dạng bằng PhoWhisper INT8 hoặc Vosk, trả Quốc ngữ, CVSS và mốc thời gian. Có bộ giải mã CTC riêng cho bộ mã hóa âm thanh xuất 28 lớp Base27/blank. |
+
+Với Node 22 trở lên và biến `CVNSS_CONVERTER` trỏ tới converter Audit-Safe 5.0 được cấp quyền, chạy lệnh sau từ thư mục gốc.
+
+```sh
+node trinet/cli.mjs analyze --source cvss "Toiy iwy tizb Vidf."
+```
+
+Kết quả Quốc ngữ là **“Tôi yêu tiếng Việt.”**. Bản đối chiếu đã kiểm tra 19.440 mã với B27-G2P. [Cài đặt, API và các lệnh](trinet/README.md) · [Kết quả thực nghiệm và cách tái lập](trinet/VALIDATION.md)
+
+## bitnet.cpp upstream
+
 <div align="center">
 
 # bitnet.cpp
