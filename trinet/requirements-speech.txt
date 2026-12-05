@@ -1,0 +1,8 @@
+# Optional CPU engines. The JavaScript core needs no third-party packages.
+espeakng-loader==0.2.4
+piper-tts==1.6.1
+vosk==0.3.45
+faster-whisper==1.2.1
+ctranslate2==4.9.2
+# This faster-whisper audio reader uses av.open(metadata_errors=...).
+av==16.0.1
